@@ -32,9 +32,16 @@ CREATE TABLE Type (
 CREATE TABLE Category (
     category_id INT AUTO_INCREMENT,
     category_name VARCHAR(50) NOT NULL,
-    create_time DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
-    update_time DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
     CONSTRAINT PK_Category PRIMARY KEY (category_id)
+);
+
+-- Table: Family Category
+CREATE TABLE Family_Category (
+    category_id INT AUTO_INCREMENT,
+    family_id INT NOT NULL,
+    category_name VARCHAR(50) NOT NULL,
+    CONSTRAINT PK_Category PRIMARY KEY (category_id),
+    CONSTRAINT FK_family_category_family FOREIGN KEY (family_id) REFERENCES Family(family_id)
 );
 
 -- Table: User
